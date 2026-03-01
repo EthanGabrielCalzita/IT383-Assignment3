@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Executive Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9fafb; }
+        .dashboard-container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        
+        /* Navigation Styles */
+        nav { margin-bottom: 30px; padding: 15px; background: #f3f4f6; border-radius: 6px; display: flex; gap: 20px; }
+        nav a { text-decoration: none; color: #2563eb; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 40px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f3f4f6; font-weight: bold; color: #374151; }
+        h1, h2 { color: #1f2937; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>Executive Dashboard</h1>
+
+        <!-- Navigation Menu -->
+        <nav>
+            <a href="{% url 'asset_list' %}">📋 View All Assets & Repairs</a>
+            <a href="/admin/" target="_blank">⚙️ Admin Panel</a>
+        </nav>
+
+        <!-- Requirement: Display a new table "Cost by Department" -->
+        <h2>Cost by Department</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Department Name</th>
+                    <th>Total Asset Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dept in cost_by_department %}
+                <tr>
+                    <td>{{ dept.name }}</td>
+                    <td>${{ dept.total_cost|floatformat:2 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2">No departments or assets found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 20px; padding: 15px; background-color: #eff6ff; border-radius: 6px; color: #1e40af;">
+            <p><strong>Note:</strong> To log a new maintenance repair, click on <strong>"View All Assets & Repairs"</strong> above and select the specific asset.</p>
+        </div>
+    </div>
+</body>
+</html>
